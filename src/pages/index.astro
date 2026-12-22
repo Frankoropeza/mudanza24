@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+---
+<BaseLayout
+  title={`${site.name} | Inicio | Contacto`}
+  description={`Página de inicio de ${site.name}; ${site.contactPlaceholder}.`}
+  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: Astro.site?.href }}
+>
+  <h1 class="text-3xl font-bold">{site.name}</h1>
+</BaseLayout>

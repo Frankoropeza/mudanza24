@@ -1,0 +1,18 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: URL;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, canonical = new URL(Astro.url.pathname, Astro.site), jsonLd } = Astro.props;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
