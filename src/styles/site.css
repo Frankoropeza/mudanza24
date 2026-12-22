@@ -1,3 +1,11 @@
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body, h1, h2, h3, p, ul, ol, dl, dd, input { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+svg { display: block; }
+.breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.menu-label, .menu-toggle { display: none; }
 :root {
   --bg: #f8fafc;
   --surface: #fff;
@@ -47,6 +55,10 @@ footer h2 { color: white; font-size: 1.15rem; margin: 0 0 .5rem; }
 .footer-grid a { display: flex; width: fit-content; }
 .legal { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #657789; }
 @media (max-width: 47.99rem) {
+  .menu-label { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+  .menu-toggle { display: block; position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .menu-toggle:focus-visible + .menu-label { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .menu-toggle:not(:checked) ~ #primary { display: none; }
   #primary { width: 100%; display: grid; gap: 0; }
 }
 @media (min-width: 48rem) {
