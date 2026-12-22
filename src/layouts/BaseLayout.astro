@@ -8,8 +8,9 @@ import "../styles/site.css";
 
 interface Props extends SeoProps {
   label?: string;
+  faq?: { question: string; answer: string }[];
 }
-const { label, title, description, jsonLd } = Astro.props;
+const { label, faq, title, description, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const root = new URL("/", canonical).href;
 const breadcrumbs = label ? [{ label: site.name, href: "/" }, { label }] : [];
@@ -17,7 +18,10 @@ const schema = jsonLd ?? {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage", "@id": canonical.href + "#webpage", url: canonical.href,
+      "@type": faq ? "FAQPage" : "WebPage",
+      ...(faq && { mainEntity: faq.map(({ question, answer }) => ({
+        "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+      })) }), "@id": canonical.href + "#webpage", url: canonical.href,
       name: title, description, inLanguage: "es-MX",
       isPartOf: { "@id": root + "#website" }, about: { "@id": root + "#organization" },
     },

@@ -1,1 +1,3 @@
+User-agent: *
+Allow: /
 Sitemap: https://mudanza24.com.mx/sitemap-index.xml

@@ -6,7 +6,7 @@ import { navigation } from "../config/navigation";
   <div class="footer-grid">
     <div><h2>Servicios</h2>{navigation.slice(1, 5).map(({href, label}) => <a href={href}>{label}</a>)}</div>
     <div><h2>Información</h2>{navigation.slice(5, 8).map(({href, label}) => <a href={href}>{label}</a>)}</div>
-    <div><h2>Estado de contacto</h2><CTA /></div>
+    <div><p class="footer-label">Estado de contacto</p><CTA /></div>
   </div>
   <div class="legal"><span>© 2026 Mudanza24</span><a href="/aviso-de-privacidad/">Aviso de privacidad</a><a href="/sitemap-index.xml">Mapa del sitio</a></div>
 </div></footer>

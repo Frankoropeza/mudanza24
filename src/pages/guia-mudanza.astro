@@ -10,12 +10,21 @@ const tasks = [
   "Llaves y documentos a la mano",
   "Caja de primer día separada"
 ];
+const faq = [
+  { question: "¿Qué va en la caja de primer día?",
+    answer: "Artículos de aseo, una muda de ropa y lo que usarás antes de abrir las demás cajas." },
+  { question: "¿Dónde conviene poner la etiqueta?",
+    answer: "En dos caras visibles, con el número de caja y la habitación de destino." },
+  { question: "¿Cuándo considerar el guardamuebles?",
+    answer: "Cuando debes desocupar el inmueble antes de que puedas recibir los muebles en el siguiente." },
+];
 const heading = "Checklist y guía práctica para preparar tu mudanza";
 ---
 <BaseLayout
   title="Guía de mudanza | Checklist práctico | Mudanza24"
   description="Consulta esta guía de mudanza de Mudanza24 con un checklist práctico para inventariar, empacar, etiquetar cajas y organizar tu traslado sin contratiempos."
   label="Guía de mudanza"
+  {faq}
 >
   <h1>{heading}</h1>
   <p>Usa esta guía tanto para un cambio de domicilio en tu localidad como para un traslado entre ciudades de México. Empieza por una habitación y marca las tareas conforme las termines.</p>
@@ -31,9 +40,7 @@ const heading = "Checklist y guía práctica para preparar tu mudanza";
   <h2>Checklist resumido antes del día de la mudanza</h2>
   <ul class="checklist">{tasks.map(task => <li><label><input type="checkbox" />{task}</label></li>)}</ul>
   <h2>Preguntas frecuentes de preparación</h2>
-  <details><summary>¿Qué va en la caja de primer día?</summary><p>Artículos de aseo, una muda de ropa y lo que usarás antes de abrir las demás cajas.</p></details>
-  <details><summary>¿Dónde conviene poner la etiqueta?</summary><p>En dos caras visibles, con el número de caja y la habitación de destino.</p></details>
-  <details><summary>¿Cuándo considerar el guardamuebles?</summary><p>Cuando debes desocupar el inmueble antes de que puedas recibir los muebles en el siguiente.</p></details>
+  {faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
   <h2>Servicios y preparación del traslado</h2>
   <a href="/servicios/mudanzas-locales/">Mudanzas locales</a>
   <a href="/servicios/mudanzas-foraneas/">Mudanzas foráneas en México</a>
