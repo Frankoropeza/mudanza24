@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+const tasks = [
+  "Inventario por habitación",
+  "Muebles y cajas identificados",
+  "Frágiles protegidos",
+  "Cajas etiquetadas en dos caras",
+  "Accesos y permisos revisados",
+  "Equipos secos y cables apartados",
+  "Llaves y documentos a la mano",
+  "Caja de primer día separada"
+];
+const heading = "Checklist y guía práctica para preparar tu mudanza";
+---
+<BaseLayout
+  title="Guía de mudanza | Checklist práctico | Mudanza24"
+  description="Consulta esta guía de mudanza de Mudanza24 con un checklist práctico para inventariar, empacar, etiquetar cajas y organizar tu traslado sin contratiempos."
+  label="Guía de mudanza"
+>
+  <h1>{heading}</h1>
+  <p>Usa esta guía tanto para un cambio de domicilio en tu localidad como para un traslado entre ciudades de México. Empieza por una habitación y marca las tareas conforme las termines.</p>
+  <h2>1. Haz un inventario por habitación</h2>
+  <p>Separa lo que vas a llevar de lo que se queda. Anota los muebles grandes, los electrodomésticos y una estimación de cajas. A cada caja cerrada asígnale un número que también aparezca en tu lista.</p>
+  <h2>2. Empaca por categorías y etiqueta cada caja</h2>
+  <p>Usa cajas pequeñas para libros y medianas para artículos ligeros. En dos caras escribe el cuarto de destino, el contenido y, si aplica, «frágil». Aparta una caja de primer día antes de cerrar las demás.</p>
+  <a href="/servicios/embalaje-y-empaque/">Embalaje y empaque para mudanza</a>
+  <h2>3. Verifica accesos, elevadores y permisos</h2>
+  <p>Consulta con la administración cuándo se permite cargar y si debes reservar el elevador. Mide las puertas y los tramos estrechos del pasillo, y ubica un espacio de descarga en destino.</p>
+  <h2>4. Desconecta equipos y separa documentos personales</h2>
+  <p>Descongela y seca el refrigerador antes de moverlo. Guarda los cables en bolsas etiquetadas por equipo. Lleva las identificaciones, las llaves y tus objetos de valor personal contigo.</p>
+  <h2>Checklist resumido antes del día de la mudanza</h2>
+  <ul class="checklist">{tasks.map(task => <li><label><input type="checkbox" />{task}</label></li>)}</ul>
+  <h2>Preguntas frecuentes de preparación</h2>
+  <details><summary>¿Qué va en la caja de primer día?</summary><p>Artículos de aseo, una muda de ropa y lo que usarás antes de abrir las demás cajas.</p></details>
+  <details><summary>¿Dónde conviene poner la etiqueta?</summary><p>En dos caras visibles, con el número de caja y la habitación de destino.</p></details>
+  <details><summary>¿Cuándo considerar el guardamuebles?</summary><p>Cuando debes desocupar el inmueble antes de que puedas recibir los muebles en el siguiente.</p></details>
+  <h2>Servicios y preparación del traslado</h2>
+  <a href="/servicios/mudanzas-locales/">Mudanzas locales</a>
+  <a href="/servicios/mudanzas-foraneas/">Mudanzas foráneas en México</a>
+  <a href="/servicios/guardamuebles/">Guardamuebles temporal</a>
+  <a href="/como-funciona/">Proceso de mudanza en Mudanza24</a>
+  <a href="/contacto/">Contacto de Mudanza24</a>
+</BaseLayout>

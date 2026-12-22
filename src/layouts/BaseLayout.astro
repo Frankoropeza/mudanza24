@@ -1,24 +1,46 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Breadcrumbs, { type Props as BreadcrumbProps } from "../components/Breadcrumbs.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import SEO, { type Props as SeoProps } from "../components/SEO.astro";
+import { site } from "../config/site";
+import "../styles/site.css";
 
 interface Props extends SeoProps {
-  breadcrumbs?: BreadcrumbProps["items"];
+  label?: string;
 }
-const { breadcrumbs = [], ...seo } = Astro.props;
+const { label, title, description, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const root = new URL("/", canonical).href;
+const breadcrumbs = label ? [{ label: site.name, href: "/" }, { label }] : [];
+const schema = jsonLd ?? {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage", "@id": canonical.href + "#webpage", url: canonical.href,
+      name: title, description, inLanguage: "es-MX",
+      isPartOf: { "@id": root + "#website" }, about: { "@id": root + "#organization" },
+    },
+    {
+      "@type": "BreadcrumbList", "@id": canonical.href + "#breadcrumb",
+      itemListElement: breadcrumbs.map((item, index) => ({
+        "@type": "ListItem", position: index + 1, name: item.label,
+        item: item.href ? new URL(item.href, canonical).href : canonical.href,
+      })),
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SEO {...seo} />
+    <SEO {title} {description} {canonical} jsonLd={schema} />
   </head>
-  <body class="flex min-h-screen flex-col text-slate-900">
+  <body>
     <Header />
-    <main class="w-full max-w-4xl flex-1 px-5 py-8">
+    <main class="wrap">
       <Breadcrumbs items={breadcrumbs} />
       <slot />
     </main>

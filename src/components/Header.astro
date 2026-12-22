@@ -1,6 +1,31 @@
 ---
+import { navigation } from "../config/navigation";
 import { site } from "../config/site";
 ---
-<header class="border-b px-5 py-2">
-  <a class="inline-flex min-h-11 items-center font-semibold" href="/">{site.name}</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="/">{site.name}</a>
+    <button hidden aria-expanded="false" aria-controls="primary">☰ Menú</button>
+    <nav id="primary" aria-label="Principal">
+      <details><summary>Servicios</summary><ul>
+        {navigation.slice(1, 5).map(({href, label}) => <li><a href={href}>{label}</a></li>)}
+      </ul></details>
+      {navigation.slice(5, 8).map(({href, label}) => <a href={href}>{label}</a>)}
+    </nav>
+  </div>
 </header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".mast button")!;
+  const nav = document.getElementById("primary")!;
+  const mobile = matchMedia("(max-width: 47.99rem)");
+  function sync() {
+    button.hidden = !mobile.matches;
+    nav.hidden = mobile.matches && button.getAttribute("aria-expanded") === "false";
+  }
+  button.addEventListener("click", () => {
+    button.setAttribute("aria-expanded", String(nav.hidden));
+    sync();
+  });
+  mobile.addEventListener("change", sync);
+  sync();
+</script>

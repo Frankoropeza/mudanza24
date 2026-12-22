@@ -1,11 +1,61 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { site } from "../config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CTA from "@/components/CTA.astro";
+import jsonLd from "@/config/home-schema.json";
+const questions = jsonLd["@graph"].flatMap(node => node.mainEntity ?? []);
+const heading = "Mudanza24: servicios de mudanza con cobertura nacional";
 ---
 <BaseLayout
-  title={`${site.name} | Inicio | Contacto`}
-  description={`Página de inicio de ${site.name}; ${site.contactPlaceholder}.`}
-  jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: Astro.site?.href }}
+  title="Mudanzas en México | Cobertura nacional | Mudanza24"
+  description="Mudanza24 ofrece servicios de mudanzas en México con cobertura nacional: mudanzas locales, mudanzas foráneas, embalaje y empaque, y guardamuebles."
+  jsonLd={jsonLd}
 >
-  <h1 class="text-3xl font-bold">{site.name}</h1>
+  <section class="hero">
+    <div><h1>{heading}</h1>
+    <p>Una mudanza dentro de tu ciudad empieza con preguntas distintas a las de un traslado entre estados. Mudanza24 reúne mudanzas locales, mudanzas foráneas, embalaje y empaque, y guardamuebles en México.</p>
+    <div class="actions"><a href="/como-funciona/">Cómo funciona el proceso de mudanza</a>
+  <a href="/contacto/">Contacto de Mudanza24</a></div></div>
+    <svg viewBox="0 0 320 240" role="img" aria-label="Ilustración de cajas de mudanza" class="boxes">
+      <rect width="320" height="240" rx="16" fill="#f6e6d3"/>
+      <g stroke="#0f2a43" stroke-width="3" stroke-linejoin="round">
+        <path fill="#db9b60" d="m42 120 66-30 67 30v61l-67 32-66-32z"/><path fill="none" d="m42 120 66 31 67-31m-67 31v62"/>
+        <path fill="#edc69d" d="m144 88 58-29 67 29v86l-67 32-58-32z"/><path fill="none" d="m144 88 58 30 67-30m-67 30v88"/>
+        <path fill="#fbdfbd" d="m110 53 44-20 44 20v45l-44 21-44-21z"/><path fill="none" d="m110 53 44 21 44-21m-44 21v45"/>
+      </g>
+    </svg>
+  </section>
+  <section id="servicios"><h2>Servicios de mudanza disponibles</h2>
+  <div class="cards">
+  <article><h3>Mudanzas locales</h3>
+  <p>Traslada muebles y cajas dentro de la misma ciudad. Revisa el acceso en ambos inmuebles antes de empacar.</p>
+  <a href="/servicios/mudanzas-locales/">Mudanzas locales para hogar y oficina</a></article>
+  <article><h3>Mudanzas foráneas</h3>
+  <p>Organiza la salida y la recepción en ciudades distintas. Un inventario común ayuda a revisar la entrega.</p>
+  <a href="/servicios/mudanzas-foraneas/">Mudanzas foráneas con cobertura nacional</a></article>
+  <article><h3>Embalaje y empaque</h3>
+  <p>Prepara cada pieza según su material. Separa la vajilla del menaje pesado e identifica las cajas frágiles.</p>
+  <a href="/servicios/embalaje-y-empaque/">Embalaje y empaque para mudanzas</a></article>
+  <article><h3>Guardamuebles</h3>
+  <p>Reserva para resguardo las pertenencias que aún no puedes recibir. Anótalas por separado de las que llevas contigo.</p>
+  <a href="/servicios/guardamuebles/">Guardamuebles para resguardo temporal</a></article>
+  </div></section>
+  <section><h2>Cobertura nacional en México</h2>
+  <p>Mudanza24 atiende traslados dentro de una localidad y entre distintos puntos del país. El origen, el destino y las piezas que vas a mover determinan cómo preparar la ruta.</p>
+  <a href="/servicios/mudanzas-foraneas/">Mudanzas foráneas con cobertura nacional</a>
+  <a href="/como-funciona/">Cómo funciona el proceso de mudanza</a></section>
+  <section><h2>Cómo organizamos tu traslado</h2>
+  <ol>
+    <li>Define el origen y el destino. Anota qué muebles y cajas salen de cada habitación.</li>
+    <li>Elige el traslado y decide si necesitas empaque o resguardo temporal.</li>
+    <li>Protege las piezas y etiqueta las cajas antes de la carga.</li>
+    <li>Coordina la carga, el traslado y la descarga con quien recibirá las pertenencias.</li>
+  </ol>
+  <a href="/como-funciona/">Cómo funciona el proceso de mudanza</a></section>
+  <section><h2>Prepara tu mudanza con orden</h2>
+  <p>Usa el inventario para marcar lo empacado y reconocer al llegar qué caja necesitas abrir primero.</p>
+  <a href="/guia-mudanza/">Guía y checklist de mudanza</a></section>
+  <section><h2>Preguntas frecuentes sobre Mudanza24</h2>{questions.map(({ name, acceptedAnswer }) => <details><summary>{name}</summary><p>{acceptedAnswer.text}</p></details>)}</section>
+  <section><h2>Estado de contacto</h2>
+  <CTA /><p>Los canales oficiales de teléfono, WhatsApp y correo se publicarán en la página de contacto cuando estén confirmados.</p>
+  <a href="/contacto/">Contacto de Mudanza24</a></section>
 </BaseLayout>
