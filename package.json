@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
-    "postbuild": "cp dist/sitemap-index.xml dist/sitemap.xml",
+    "postbuild": "cp dist/sitemap-index.xml dist/sitemap.xml && node scripts/check-dist-content.mjs && node scripts/check-seo-titulos.mjs && node scripts/check-codigo.mjs && node scripts/check-anclas.mjs && node scripts/check-ids.mjs && node scripts/check-seo-paginas.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

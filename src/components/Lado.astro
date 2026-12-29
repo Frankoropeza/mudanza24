@@ -1,0 +1,15 @@
+---
+import { SERVICIOS } from '../config/site';
+interface Props { menos?: string }
+const { menos } = Astro.props;
+---
+<aside class="lado" aria-labelledby="lado-s">
+  <h2 id="lado-s">Servicios de mudanza</h2>
+  <ul>{SERVICIOS.filter((s) => s.href !== menos).map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}<li><a href="/servicios/#comparativa">Comparativa de servicios</a></li></ul>
+  <h2>Preparación</h2>
+  <ul>
+    <li><a href="/guia-mudanza/">Checklist y guía de mudanza</a></li>
+    <li><a href="/como-funciona/">Proceso de mudanza por etapas</a></li>
+    <li><a href="/contacto/">Contacto de Mudanza24</a></li>
+  </ul>
+</aside>

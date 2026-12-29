@@ -1,0 +1,16 @@
+---
+import DibujoSvg from './Dibujo.astro';
+import type { Dibujo } from '../config/site';
+interface Props { titulo: string; entrada: string; dibujo: Dibujo; alt: string }
+const { titulo, entrada, dibujo, alt } = Astro.props;
+---
+<section class="hero">
+  <div class="ancho">
+    <div>
+      <h1>{titulo}</h1>
+      <p class="entrada">{entrada}</p>
+      <div class="acciones"><slot /></div>
+    </div>
+    <DibujoSvg tipo={dibujo} titulo={alt} />
+  </div>
+</section>

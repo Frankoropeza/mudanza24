@@ -1,35 +1,63 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import CTA from "@/components/CTA.astro";
-const heading = "Cómo funciona una mudanza con Mudanza24";
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Lado from '@/components/Lado.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import Servicios from '@/components/Servicios.astro';
+import { PROCESO_FAQ } from '@/data/preguntas';
 ---
 <BaseLayout
-  title="Cómo funciona | Proceso de mudanza | Mudanza24"
-  description="Descubre cómo funciona el proceso de mudanza con Mudanza24: qué información reunir, etapas de preparación, empaque y coordinación del traslado."
-  label="Cómo funciona"
+  titulo="Cómo funciona | Proceso de mudanza | Mudanza24"
+  descripcion="Descubre cómo funciona el proceso de mudanza con Mudanza24: qué información reunir, etapas de preparación, empaque y coordinación del traslado."
+  migas={[{ texto: 'Cómo funciona' }]}
+  preguntas={PROCESO_FAQ}
 >
-  <h1>{heading}</h1>
-  <p>Empieza por identificar lo que sale del inmueble y lo que necesitas encontrar al llegar. Esa lista te ayudará a planear desde la primera consulta hasta la descarga.</p>
-  <h2>Etapas del proceso de mudanza</h2>
-  <ol>
-    <li><strong>Levantamiento de necesidades.</strong> Define origen, destino y tipo de traslado. Anota las pertenencias por habitación.</li>
-    <li><strong>Definición de servicios.</strong> Decide si además del traslado necesitas embalaje o guardamuebles.</li>
-    <li><strong>Preparación y empaque.</strong> Protege los muebles, etiqueta las cajas y revisa que las piezas grandes pasen por puertas y escaleras.</li>
-    <li><strong>Carga, traslado y descarga.</strong> Deja libre el acceso y usa las etiquetas para ubicar cada caja en el cuarto que le corresponde.</li>
-  </ol>
-  <h2>Datos útiles para planear tu solicitud</h2>
-  <ul>
-    <li>Servicio que necesitas y fecha tentativa.</li>
-    <li>Localidades de origen y destino.</li>
-    <li>Inventario aproximado de muebles y cajas.</li>
-    <li>Piso, escaleras, elevador y acceso para la descarga.</li>
-  </ul>
-  <h2>Profundiza en cada servicio o prepara tu checklist</h2>
-  <a href="/servicios/mudanzas-locales/">Mudanzas locales</a>
-  <a href="/servicios/mudanzas-foraneas/">Mudanzas foráneas entre estados</a>
-  <a href="/servicios/embalaje-y-empaque/">Embalaje y empaque de muebles</a>
-  <a href="/servicios/guardamuebles/">Guardamuebles para resguardo temporal</a>
-  <a href="/guia-mudanza/">Checklist práctico de mudanza</a>
-  <h2>Estado de contacto</h2>
-  <CTA /><a href="/contacto/">Contacto de Mudanza24</a>
+  <Hero titulo="Cómo funciona una mudanza con Mudanza24" entrada="Empieza por identificar lo que sale del inmueble y lo que necesitas encontrar al llegar. Esa lista te ayudará a planear desde la primera consulta hasta la descarga." dibujo="camion" alt="Ilustración de un camión de mudanza en camino al nuevo domicilio">
+    <a class="btn" href="#datos">Datos para tu solicitud</a>
+    <a class="btn btn--linea" href="/guia-mudanza/">Checklist práctico de mudanza</a>
+  </Hero>
+  <section class="seccion">
+    <div class="ancho dos">
+      <div class="prosa">
+        <h2>Etapas del proceso de mudanza</h2>
+        <ol>
+          <li><strong>Levantamiento de necesidades.</strong> Define origen, destino y tipo de traslado. Anota las pertenencias por habitación.</li>
+          <li><strong>Definición de servicios.</strong> Decide si además del traslado necesitas <a href="/servicios/embalaje-y-empaque/">embalaje de muebles</a> o <a href="/servicios/guardamuebles/">guardamuebles para resguardo temporal</a>.</li>
+          <li><strong>Preparación y empaque.</strong> Protege los muebles, etiqueta las cajas y revisa que las piezas grandes pasen por puertas y escaleras.</li>
+          <li><strong>Carga, traslado y descarga.</strong> Deja libre el acceso y usa las etiquetas para ubicar cada caja en el cuarto que le corresponde.</li>
+        </ol>
+        <h2>Qué se define en cada etapa</h2>
+        <div class="tabla" role="region" aria-labelledby="tabla-proceso" tabindex="0">
+          <table>
+            <caption id="tabla-proceso">Lo que aportas y lo que queda decidido</caption>
+            <thead><tr><th scope="col">Etapa</th><th scope="col">Lo que aportas</th><th scope="col">Lo que queda decidido</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Levantamiento</th><td>Direcciones, fotos e inventario</td><td>Si el traslado es local o foráneo</td></tr>
+              <tr><th scope="row">Servicios</th><td>Objetos delicados y fechas de entrega</td><td>Si se suma empaque, resguardo o ambos</td></tr>
+              <tr><th scope="row">Preparación</th><td>Cajas numeradas y muebles vacíos</td><td>Orden de carga y piezas que se desarman</td></tr>
+              <tr><th scope="row">Traslado</th><td>Una persona en la salida y otra en la llegada</td><td>Revisión final contra el inventario</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="datos">Datos útiles para planear tu solicitud</h2>
+        <ul>
+          <li>Servicio que necesitas y fecha tentativa.</li>
+          <li>Localidades de origen y destino.</li>
+          <li>Inventario aproximado de muebles y cajas.</li>
+          <li>Piso, escaleras, elevador y acceso para la descarga.</li>
+        </ul>
+        <h2>Qué pedir por escrito antes de contratar</h2>
+        <p>Con cualquier empresa de mudanzas conviene tener en papel o en un mensaje guardado lo mismo que se habló. Así las dos partes parten de la misma idea.</p>
+        <ul>
+          <li>Servicios incluidos y los que se cobran aparte.</li>
+          <li>Fecha, direcciones y lista de bienes.</li>
+          <li>Precio total, forma de pago y anticipo, si lo hay.</li>
+          <li>Qué procede si cambia la fecha o si algo se pierde o se daña.</li>
+        </ul>
+      </div>
+      <Lado />
+    </div>
+  </section>
+  <Servicios titulo="Servicios que puedes sumar a cada etapa" intro="El traslado define la ruta; el empaque y el resguardo se ajustan a tus cosas y a tus fechas." />
+  <Preguntas titulo="Preguntas frecuentes sobre el proceso" lista={PROCESO_FAQ} />
 </BaseLayout>

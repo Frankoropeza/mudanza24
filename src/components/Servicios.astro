@@ -1,0 +1,19 @@
+---
+import Dibujo from './Dibujo.astro';
+import { SERVICIOS } from '../config/site';
+interface Props { titulo: string; intro: string; menos?: string }
+const { titulo, intro, menos } = Astro.props;
+---
+<section class="seccion seccion--blanca" aria-labelledby="servicios">
+  <div class="ancho">
+    <div class="titulo"><h2 id="servicios">{titulo}</h2><p>{intro}</p></div>
+    <div class="reticula">
+      {SERVICIOS.filter((s) => s.href !== menos).map((s) => (
+        <article class="tarjeta">
+          <Dibujo tipo={s.dibujo} />
+          <div class="tarjeta__t"><h3><a href={s.href}>{s.ancla}</a></h3><p>{s.texto}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

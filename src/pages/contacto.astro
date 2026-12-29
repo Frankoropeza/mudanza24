@@ -1,29 +1,41 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-const heading = "Contacto de Mudanza24";
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Lado from '@/components/Lado.astro';
+import { CANALES, CONTACT } from '@/config/site';
+const activos = CANALES.some((c) => c.href);
 ---
 <BaseLayout
-  title="Contacto | Solicitud de mudanza | Mudanza24"
-  description="Página de contacto de Mudanza24 para tu solicitud de mudanza. Datos de contacto en preparación; consulta qué información reunir antes de escribirnos."
-  label="Contacto"
+  titulo="Contacto | Solicitud de mudanza | Mudanza24"
+  descripcion="Página de contacto de Mudanza24 para tu solicitud de mudanza. Datos de contacto en preparación; consulta qué información reunir antes de escribirnos."
+  migas={[{ texto: 'Contacto' }]}
+  cierre={false}
 >
-  <h1>{heading}</h1>
-  <p>Aquí encontrarás los medios de atención de Mudanza24 cuando estén confirmados. Por ahora puedes preparar la información de tu traslado.</p>
-  <section class="notice"><h2>Datos de contacto en preparación</h2><dl><dt>Teléfono</dt><dd>En preparación</dd><dt>WhatsApp</dt><dd>En preparación</dd><dt>Correo electrónico</dt><dd>En preparación</dd></dl><p>Actualmente los canales oficiales de atención de Mudanza24 están en preparación. No se reciben solicitudes ni datos personales desde esta página hasta que se publiquen los medios definitivos.</p></section>
-  <h2>Información que agilizará tu solicitud de mudanza</h2>
-  <ul>
-    <li>Servicio que necesitas: traslado local o foráneo, embalaje y empaque o guardamuebles.</li>
-    <li>Localidades de origen y destino, y fecha tentativa.</li>
-    <li>Relación aproximada de muebles, cajas y objetos delicados.</li>
-    <li>Piso, elevador y espacio para estacionarse en ambos inmuebles.</li>
-  </ul>
-  <h2>Preparación y servicios</h2>
-  <a href="/como-funciona/">Cómo funciona una mudanza con Mudanza24</a>
-  <a href="/guia-mudanza/">Guía práctica de mudanza</a>
-  <a href="/servicios/mudanzas-locales/">Mudanzas locales urbanas</a>
-  <a href="/servicios/mudanzas-foraneas/">Mudanzas foráneas nacionales</a>
-  <a href="/servicios/embalaje-y-empaque/">Embalaje y empaque de pertenencias</a>
-  <a href="/servicios/guardamuebles/">Guardamuebles para muebles y cajas</a>
-  <h2>Datos personales</h2>
-  <a href="/aviso-de-privacidad/">Aviso de privacidad de Mudanza24</a>
+  <Hero titulo="Contacto de Mudanza24" entrada={activos ? 'Elige el medio que prefieras y ten a la mano los datos de tu traslado.' : 'Aquí encontrarás los medios de atención de Mudanza24 cuando estén confirmados. Por ahora puedes preparar la información de tu traslado.'} dibujo="cajas" alt="Ilustración de cajas de mudanza listas para el traslado">
+    <a class="btn" href="#solicitud">Información para tu solicitud</a>
+    <a class="btn btn--linea" href="/guia-mudanza/">Guía práctica de mudanza</a>
+  </Hero>
+  <section class="seccion">
+    <div class="ancho dos">
+      <div class="prosa">
+        <div class="aviso">
+          <h2>{activos ? 'Medios de atención' : CONTACT.pendiente}</h2>
+          <dl>{CANALES.map((c) => <div><dt>{c.canal}</dt><dd>{c.href ? <a href={c.href}>{c.texto}</a> : 'En preparación'}</dd></div>)}</dl>
+          {!activos && <p>Actualmente los canales oficiales de atención de Mudanza24 están en preparación. No se reciben solicitudes ni datos personales desde esta página hasta que se publiquen los medios definitivos.</p>}
+        </div>
+        <h2 id="solicitud">Información que agilizará tu solicitud de mudanza</h2>
+        <ul>
+          <li>Servicio que necesitas: traslado local o foráneo, embalaje y empaque o guardamuebles.</li>
+          <li>Localidades de origen y destino, y fecha tentativa.</li>
+          <li>Relación aproximada de muebles, cajas y objetos delicados.</li>
+          <li>Piso, elevador y espacio para estacionarse en ambos inmuebles.</li>
+        </ul>
+        <h2>Preparación y servicios</h2>
+        <p>Si todavía no sabes qué pedir, la <a href="/servicios/#comparativa">comparativa de servicios de mudanza</a> parte de tu situación. Para armar la relación de muebles y cajas usa el <a href="/guia-mudanza/#checklist">checklist de mudanza</a>, y en <a href="/como-funciona/">cómo funciona una mudanza</a> ves para qué sirve cada dato.</p>
+        <h2>Datos personales</h2>
+        <p>El sitio no tiene formularios. El detalle está en el <a href="/aviso-de-privacidad/">aviso de privacidad de Mudanza24</a>.</p>
+      </div>
+      <Lado />
+    </div>
+  </section>
 </BaseLayout>

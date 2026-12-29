@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Servicios from '@/components/Servicios.astro';
+---
+<BaseLayout
+  titulo="Servicios de mudanza | Comparativa | Mudanza24"
+  descripcion="Servicios de mudanza de Mudanza24 en una comparativa: traslado local, traslado foráneo, embalaje y empaque, y guardamuebles, con lo que define cada uno."
+  migas={[{ texto: 'Servicios' }]}
+>
+  <Hero titulo="Servicios de mudanza: traslado, empaque y resguardo" entrada="Un cambio de casa puede necesitar uno o varios servicios. Aquí ves para qué sirve cada uno, qué información pide y cómo se combinan." dibujo="cajas" alt="Ilustración de cajas de mudanza apiladas">
+    <a class="btn" href="#comparativa">Comparativa de servicios</a>
+    <a class="btn btn--linea" href="/guia-mudanza/">Guía de mudanza</a>
+  </Hero>
+  <Servicios titulo="Cuatro servicios para tu mudanza" intro="Todos tienen cobertura nacional y parten del mismo inventario de muebles y cajas." />
+  <section class="seccion" aria-labelledby="comparativa">
+    <div class="ancho">
+      <div class="titulo"><h2 id="comparativa">Comparativa: qué servicio necesitas</h2><p>Busca tu situación en la primera columna. Si coincides con más de una, los servicios se pueden combinar.</p></div>
+      <div class="tabla" role="region" aria-labelledby="tabla-servicios" tabindex="0">
+        <table>
+          <caption id="tabla-servicios">Situación, servicio y datos que conviene tener listos</caption>
+          <thead><tr><th scope="col">Tu situación</th><th scope="col">Servicio</th><th scope="col">Datos que lo definen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Te cambias dentro de la misma ciudad</th><td>Mudanza local</td><td>Accesos, piso, elevador y horario permitido en ambos inmuebles</td></tr>
+            <tr><th scope="row">Te cambias a otra ciudad o estado</th><td>Mudanza foránea</td><td>Ciudad de salida y de llegada, inventario y quién recibe</td></tr>
+            <tr><th scope="row">Tienes vajilla, pantallas o muebles delicados</th><td>Embalaje y empaque</td><td>Tipo de objeto, material, tamaño y cantidad</td></tr>
+            <tr><th scope="row">Entregas tu casa antes de recibir la nueva</th><td>Guardamuebles</td><td>Qué se guarda, desde cuándo y por cuánto tiempo</td></tr>
+            <tr><th scope="row">Vas a remodelar y necesitas vaciar cuartos</th><td>Guardamuebles y empaque</td><td>Lista de lo que sale y fecha estimada de regreso</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="seccion seccion--blanca" aria-labelledby="combinar">
+    <div class="ancho dos">
+      <div class="prosa">
+        <h2 id="combinar">Cómo se combinan los servicios</h2>
+        <p>El traslado es la base. A una <a href="/servicios/mudanzas-locales/">mudanza local de casa u oficina</a> suele bastarle con que las cajas estén bien cerradas y los accesos revisados. En una <a href="/servicios/mudanzas-foraneas/">mudanza foránea entre estados</a> conviene sumar el <a href="/servicios/embalaje-y-empaque/">embalaje de muebles y objetos frágiles</a>, porque el viaje es más largo.</p>
+        <p>El <a href="/servicios/guardamuebles/">resguardo temporal de muebles</a> entra cuando las fechas no coinciden. Lleva dos listas: una con lo que viaja directo y otra con lo que se queda guardado. Así cada caja sale con un destino claro.</p>
+        <p>El <a href="/como-funciona/">proceso de mudanza</a> es el mismo en todos los casos: primero la lista, después los servicios, luego el empaque y al final la carga y la descarga.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

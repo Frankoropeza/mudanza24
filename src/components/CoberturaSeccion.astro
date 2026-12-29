@@ -1,0 +1,14 @@
+---
+import { REGIONES } from '../data/portada';
+---
+<section class="seccion" aria-labelledby="cobertura">
+  <div class="ancho">
+    <div class="titulo">
+      <h2 id="cobertura">Cobertura nacional en México</h2>
+      <p class="texto">Mudanza24 atiende traslados dentro de una localidad y entre distintos puntos del país. El origen, el destino y las piezas que vas a mover determinan cómo preparar la ruta: si te quedas en la misma ciudad son <a href="/servicios/mudanzas-locales/">mudanzas locales</a>; si cambias de ciudad o de estado, <a href="/servicios/mudanzas-foraneas/">mudanzas foráneas</a>.</p>
+    </div>
+    <div class="reticula">
+      {REGIONES.map((r) => <div class="bloque"><h3>{r.t}</h3><p>{r.d}</p></div>)}
+    </div>
+  </div>
+</section>

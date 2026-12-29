@@ -1,12 +1,47 @@
 ---
-import CTA from "./CTA.astro";
-import { navigation } from "../config/navigation";
+import { CANALES, CONTACT, LEGAL, NAV, SERVICIOS, SITE, SOCIAL } from '../config/site';
+interface Props { cierre?: boolean }
+const { cierre = true } = Astro.props;
+const canales = CANALES.filter((c) => c.href);
 ---
-<footer><div class="wrap">
-  <div class="footer-grid">
-    <div><h2>Servicios</h2>{navigation.slice(1, 5).map(({href, label}) => <a href={href}>{label}</a>)}</div>
-    <div><h2>Información</h2>{navigation.slice(5, 8).map(({href, label}) => <a href={href}>{label}</a>)}</div>
-    <div><p class="footer-label">Estado de contacto</p><CTA /></div>
+<footer class="pie">
+  {cierre && (
+    <section class="footer__cta" aria-labelledby="cierre-t">
+      <div class="ancho">
+        <div>
+          <h2 id="cierre-t">Ten listos los datos de tu mudanza</h2>
+          <p>{canales.length ? 'Reúne origen, destino, fecha tentativa e inventario antes de pedir tu cotización.' : 'Los canales oficiales de teléfono, WhatsApp y correo se publicarán en la página de contacto cuando estén confirmados. Mientras tanto, reúne origen, destino, fecha tentativa e inventario.'}</p>
+        </div>
+        <p class="acciones">
+          <a class="btn btn--claro" href="/contacto/">Contacto de Mudanza24</a>
+          <a class="btn btn--borde" href="/guia-mudanza/">Checklist de mudanza</a>
+        </p>
+      </div>
+    </section>
+  )}
+  <div class="pie__in ancho">
+    <div>
+      <a class="marca" href="/" translate="no">{SITE.nombre}</a>
+      <p>{SITE.frase}: traslados locales y foráneos, embalaje y empaque, y guardamuebles.</p>
+      {canales.length
+        ? <ul>{canales.map((c) => <li><a href={c.href}>{c.texto}</a></li>)}</ul>
+        : <p>{CONTACT.pendiente}</p>}
+      {CONTACT.schedule && <p>{CONTACT.schedule}</p>}
+      {SOCIAL.length > 0 && <ul>{SOCIAL.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer nofollow">{s.nombre} de {SITE.nombre}</a></li>)}</ul>}
+    </div>
+    <div>
+      <h2>Servicios</h2>
+      <ul>{SERVICIOS.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Información</h2>
+      <ul><li><a href="/servicios/">Servicios de mudanza</a></li>{NAV.map((n) => <li><a href={n.href}>{n.texto}</a></li>)}</ul>
+    </div>
   </div>
-  <div class="legal"><span>© 2026 Mudanza24</span><a href="/aviso-de-privacidad/">Aviso de privacidad</a><a href="/sitemap-index.xml">Mapa del sitio</a></div>
-</div></footer>
+  <div class="pie__legal">
+    <div class="ancho">
+      <p>© {new Date().getFullYear()} {SITE.nombre}</p>
+      <ul>{LEGAL.map((n) => <li><a href={n.href}>{n.texto}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>

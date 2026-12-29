@@ -1,53 +1,46 @@
 ---
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-import SEO, { type Props as SeoProps } from "../components/SEO.astro";
-import { site } from "../config/site";
-import "../styles/site.css";
+import '../styles/tokens.css';
+import '../styles/typography.css';
+import '../styles/layout.css';
+import letraTitulo from '../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2?url';
+import letraTexto from '../assets/fonts/ibm-plex-sans-latin-400-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Migas from '../components/Migas.astro';
+import SEO from '../components/SEO.astro';
+import TopBar from '../components/TopBar.astro';
+import { SITE } from '../config/site';
+import type { Pregunta } from '../data/preguntas';
+import { grafo, type Miga } from '../lib/seo';
 
-interface Props extends SeoProps {
-  label?: string;
-  faq?: { question: string; answer: string }[];
-}
-const { label, faq, title, description, jsonLd } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const root = new URL("/", canonical).href;
-const breadcrumbs = label ? [{ label: site.name, href: "/" }, { label }] : [];
-const schema = jsonLd ?? {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": faq ? "FAQPage" : "WebPage",
-      ...(faq && { mainEntity: faq.map(({ question, answer }) => ({
-        "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
-      })) }), "@id": canonical.href + "#webpage", url: canonical.href,
-      name: title, description, inLanguage: "es-MX",
-      isPartOf: { "@id": root + "#website" }, about: { "@id": root + "#organization" },
-    },
-    {
-      "@type": "BreadcrumbList", "@id": canonical.href + "#breadcrumb",
-      itemListElement: breadcrumbs.map((item, index) => ({
-        "@type": "ListItem", position: index + 1, name: item.label,
-        item: item.href ? new URL(item.href, canonical).href : canonical.href,
-      })),
-    },
-  ],
-};
+interface Props { titulo: string; descripcion: string; migas?: Miga[]; preguntas?: Pregunta[]; servicio?: string; cierre?: boolean; noindex?: boolean }
+const { titulo, descripcion, migas: propias = [], preguntas, servicio, cierre, noindex } = Astro.props;
+const url = SITE.url + Astro.url.pathname;
+const migas = propias.length ? [{ texto: SITE.nombre, href: '/' }, ...propias] : [];
+const datos = grafo({ url, titulo, descripcion, migas, preguntas, servicio });
+// GitHub Pages no permite cabeceras propias: la política de contenido va en el documento.
+const csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 ---
 <!doctype html>
 <html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SEO {title} {description} {canonical} jsonLd={schema} />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#0f2a43" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={letraTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={letraTexto} as="font" type="font/woff2" crossorigin />
+    <SEO {titulo} {descripcion} {url} {datos} {noindex} />
   </head>
   <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <TopBar />
     <Header />
-    <main class="wrap">
-      <Breadcrumbs items={breadcrumbs} />
-      <slot />
-    </main>
-    <Footer />
+    {migas.length > 0 && <Migas migas={migas} />}
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <Footer cierre={cierre} />
+    <script>import '../scripts/ui';</script>
   </body>
 </html>

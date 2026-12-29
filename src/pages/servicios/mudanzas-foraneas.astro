@@ -1,31 +1,55 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import CTA from "@/components/CTA.astro";
-const heading = "Mudanzas foráneas con cobertura nacional";
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Lado from '@/components/Lado.astro';
+import Preguntas from '@/components/Preguntas.astro';
+import Servicios from '@/components/Servicios.astro';
+import { FORANEAS } from '@/data/preguntas';
+const ruta = '/servicios/mudanzas-foraneas/';
 ---
 <BaseLayout
-  title="Mudanzas foráneas | Cobertura nacional | Mudanza24"
-  description="Organiza tus mudanzas foráneas con Mudanza24: traslados de larga distancia entre ciudades con cobertura nacional y coordinación de ruta desde el inicio."
-  label="Mudanzas foráneas"
+  titulo="Mudanzas foráneas | Cobertura nacional | Mudanza24"
+  descripcion="Organiza tus mudanzas foráneas con Mudanza24: traslados de larga distancia entre ciudades con cobertura nacional y coordinación de ruta desde el inicio."
+  migas={[{ texto: 'Servicios', href: '/servicios/' }, { texto: 'Mudanzas foráneas' }]}
+  preguntas={FORANEAS} servicio={ruta}
 >
-  <h1>{heading}</h1>
-  <p>Una mudanza entre ciudades requiere preparar tanto la salida como la recepción. Mudanza24 ofrece traslados foráneos con cobertura nacional en México.</p>
-  <h2>Cómo se planea una mudanza foránea</h2>
-  <p>Arma un inventario antes de cerrar las cajas. Protege los objetos que podrían chocar por la vibración del camino y acuerda quién estará presente en cada inmueble para la carga y la entrega.</p>
-  <a href="/servicios/embalaje-y-empaque/">Embalaje y empaque para trayectos de larga distancia</a>
-  <a href="/como-funciona/">Etapas del proceso de mudanza con Mudanza24</a>
-  <h2>Recomendaciones antes de trasladarte a otra ciudad</h2>
-  <p>Lleva contigo documentos, llaves y artículos de uso personal. Marca las cajas que abrirás al llegar y decide qué piezas pueden quedar en resguardo si el destino aún está ocupado.</p>
-  <a href="/guia-mudanza/">Guía práctica para inventariar y empacar cajas</a>
-  <a href="/servicios/guardamuebles/">Guardamuebles en caso de espera entre entregas</a>
-  <h2>Información necesaria para planear tu traslado foráneo</h2>
-  <ul>
-    <li>Ciudad de salida y ciudad de llegada.</li>
-    <li>Muebles y cajas, con una nota sobre los objetos voluminosos o frágiles.</li>
-    <li>Accesos, escaleras y espacio de descarga en ambos puntos.</li>
-  </ul>
-  <p>Si ambos domicilios están en la misma localidad, consulta el servicio correspondiente.</p>
-  <a href="/servicios/mudanzas-locales/">Mudanzas locales dentro de la misma ciudad</a>
-  <h2>Estado de contacto</h2>
-  <CTA /><a href="/contacto/">Contacto de Mudanza24 para mudanzas foráneas</a>
+  <Hero titulo="Mudanzas foráneas con cobertura nacional" entrada="Una mudanza entre ciudades requiere preparar tanto la salida como la recepción. Mudanza24 ofrece traslados foráneos con cobertura nacional en México." dibujo="ruta" alt="Ilustración de una ruta de mudanza entre dos ciudades">
+    <a class="btn" href="#datos-foranea">Datos para tu mudanza foránea</a>
+    <a class="btn btn--linea" href="/contacto/">Contacto de Mudanza24</a>
+  </Hero>
+  <section class="seccion">
+    <div class="ancho dos">
+      <div class="prosa">
+        <h2>Cómo se planea una mudanza foránea</h2>
+        <p>Arma un inventario antes de cerrar las cajas. Protege los objetos que podrían chocar por la vibración del camino y acuerda quién estará presente en cada inmueble para la carga y la entrega.</p>
+        <p>El <a href="/servicios/embalaje-y-empaque/">embalaje para trayectos de larga distancia</a> se define en esta etapa. Las <a href="/como-funciona/">etapas del proceso de mudanza</a> te dicen qué sigue después.</p>
+        <h2>Qué coordinar en cada ciudad</h2>
+        <div class="tabla" role="region" aria-labelledby="tabla-foranea" tabindex="0">
+          <table>
+            <caption id="tabla-foranea">Tareas en la ciudad de salida y en la de llegada</caption>
+            <thead><tr><th scope="col">Momento</th><th scope="col">Ciudad de salida</th><th scope="col">Ciudad de llegada</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Semanas antes</th><td>Inventario, venta o donación de lo que no viaja</td><td>Medidas del inmueble y reglas del edificio</td></tr>
+              <tr><th scope="row">Días antes</th><td>Cajas cerradas, numeradas y etiquetadas</td><td>Persona que recibe, con llaves y copia del inventario</td></tr>
+              <tr><th scope="row">Día de la carga</th><td>Marca cada bulto en la lista al subirlo</td><td>Aviso a la administración y espacio de descarga</td></tr>
+              <tr><th scope="row">Día de la entrega</th><td>Inmueble vacío, revisado y con llaves entregadas</td><td>Marca cada bulto al bajarlo y anota faltantes o daños</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Recomendaciones antes de trasladarte a otra ciudad</h2>
+        <p>Lleva contigo documentos, llaves y artículos de uso personal. Marca las cajas que abrirás al llegar y decide qué piezas pueden quedar en resguardo si el destino aún está ocupado: el <a href="/servicios/guardamuebles/">guardamuebles entre una entrega y otra</a> cubre esa espera.</p>
+        <p>Para numerar y cerrar las cajas, sigue la <a href="/guia-mudanza/">guía práctica para inventariar y empacar</a>.</p>
+        <h2 id="datos-foranea">Información necesaria para planear tu traslado foráneo</h2>
+        <ul>
+          <li>Ciudad de salida y ciudad de llegada.</li>
+          <li>Muebles y cajas, con una nota sobre los objetos voluminosos o frágiles.</li>
+          <li>Accesos, escaleras y espacio de descarga en ambos puntos.</li>
+        </ul>
+        <p>Si ambos domicilios están en la misma localidad, el servicio correspondiente es el de <a href="/servicios/mudanzas-locales/">mudanzas locales dentro de la misma ciudad</a>.</p>
+      </div>
+      <Lado menos={ruta} />
+    </div>
+  </section>
+  <Servicios menos={ruta} titulo="Otros servicios para tu mudanza" intro="El empaque y el resguardo se pueden sumar a tu traslado entre ciudades." />
+  <Preguntas titulo="Preguntas frecuentes sobre mudanzas foráneas" lista={FORANEAS} />
 </BaseLayout>

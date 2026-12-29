@@ -1,17 +1,41 @@
 ---
-import { navigation } from "../config/navigation";
-import { site } from "../config/site";
+import { NAV, SERVICIOS, SITE } from '../config/site';
+const ruta = Astro.url.pathname;
+const actual = (href: string) => (ruta === href ? 'page' : undefined);
 ---
-<header class="mast">
-  <div class="wrap bar">
-    <a class="brand" href="/">{site.name}</a>
-    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-controls="primary" />
-    <label for="menu-toggle" class="menu-label">☰ Menú</label>
-    <nav id="primary" aria-label="Principal">
-      <details><summary>Servicios</summary><ul>
-        {navigation.slice(1, 5).map(({href, label}) => <li><a href={href}>{label}</a></li>)}
-      </ul></details>
-      {navigation.slice(5, 8).map(({href, label}) => <a href={href}>{label}</a>)}
+<header class="cab">
+  <div class="ancho">
+    <a class="marca" href="/" translate="no">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" stroke="#0f2a43" stroke-width="2" stroke-linejoin="round"><path fill="#db9b60" d="m3 10 13-7 13 7v13l-13 7-13-7z"/><path fill="none" d="m3 10 13 7 13-7M16 17v13"/></svg>
+      {SITE.nombre}
+    </a>
+    <nav aria-label="Principal">
+      <details class="mega" data-desplegable>
+        <summary class={ruta.startsWith('/servicios/') ? 'activo' : undefined}>Servicios</summary>
+        <div class="mega__panel">
+          <div class="ancho">
+            <ul>{SERVICIOS.map((s) => <li><a href={s.href} aria-current={actual(s.href)}><strong>{s.nombre}</strong>{s.texto}</a></li>)}</ul>
+            <p><a href="/servicios/" aria-current={actual('/servicios/')}>Servicios de mudanza</a></p>
+          </div>
+        </div>
+      </details>
+      {NAV.map((n) => <a href={n.href} aria-current={actual(n.href)}>{n.texto}</a>)}
     </nav>
+    <button type="button" class="btn btn--linea cab__menu" aria-haspopup="dialog" aria-controls="menu-movil" data-abre-menu>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      Menú
+    </button>
   </div>
 </header>
+
+<dialog id="menu-movil" class="movil" aria-label="Menú de secciones">
+  <div class="movil__top">
+    <p>Menú</p>
+    <button type="button" class="btn btn--linea" data-cierra-menu>Cerrar</button>
+  </div>
+  <nav aria-label="Secciones en celular">
+    <a href="/servicios/" aria-current={actual('/servicios/')}>Servicios de mudanza</a>
+    <ul>{SERVICIOS.map((s) => <li><a href={s.href} aria-current={actual(s.href)}>{s.nombre}</a></li>)}</ul>
+    {NAV.map((n) => <a href={n.href} aria-current={actual(n.href)}>{n.texto}</a>)}
+  </nav>
+</dialog>
