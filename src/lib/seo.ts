@@ -1,5 +1,6 @@
 // Único emisor de datos estructurados: un solo @graph por página, armado con lo que la página muestra.
 import { CONTACT, SERVICIOS, SITE } from '../config/site';
+import type { NombreFoto } from '../data/fotos';
 import type { Pregunta } from '../data/preguntas';
 
 export type Miga = { texto: string; href?: string };
@@ -9,7 +10,7 @@ const sinEtiquetas = (html: string) => html.replace(/<[^>]+>/g, '');
 /** JSON seguro dentro de <script>: un «<» no puede cerrar la etiqueta. */
 export const serializeJsonLd = (datos: unknown) => JSON.stringify(datos).replace(/</g, '\\u003c');
 
-export function grafo(o: { url: string; titulo: string; descripcion: string; migas: Miga[]; preguntas?: Pregunta[]; servicio?: string }) {
+export function grafo(o: { url: string; titulo: string; descripcion: string; migas: Miga[]; preguntas?: Pregunta[]; servicio?: string; foto?: NombreFoto }) {
   const servicio = SERVICIOS.find((s) => s.href === o.servicio);
   return serializeJsonLd({
     '@context': 'https://schema.org',
@@ -24,7 +25,7 @@ export function grafo(o: { url: string; titulo: string; descripcion: string; mig
         },
       },
       { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.nombre, url: `${SITE.url}/`, inLanguage: 'es-MX', publisher: { '@id': negocio } },
-      { '@type': 'WebPage', '@id': `${o.url}#webpage`, url: o.url, name: o.titulo, description: o.descripcion, inLanguage: 'es-MX', isPartOf: { '@id': `${SITE.url}/#website` }, about: { '@id': negocio } },
+      { '@type': 'WebPage', '@id': `${o.url}#webpage`, url: o.url, name: o.titulo, description: o.descripcion, inLanguage: 'es-MX', isPartOf: { '@id': `${SITE.url}/#website` }, about: { '@id': negocio }, ...(o.foto && { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE.url}/images/${o.foto}.avif`, width: 1536, height: 1024 } }) },
       ...(o.migas.length ? [{
         '@type': 'BreadcrumbList', '@id': `${o.url}#breadcrumb`,
         itemListElement: o.migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.texto, item: m.href ? SITE.url + m.href : o.url })),

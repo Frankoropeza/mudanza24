@@ -1,8 +1,10 @@
 ---
+import Foto from './Foto.astro';
 import DibujoSvg from './Dibujo.astro';
 import type { Dibujo } from '../config/site';
-interface Props { titulo: string; entrada: string; dibujo: Dibujo; alt: string }
-const { titulo, entrada, dibujo, alt } = Astro.props;
+import type { NombreFoto } from '../data/fotos';
+interface Props { titulo: string; entrada: string; foto?: NombreFoto; dibujo?: Dibujo; alt?: string }
+const { titulo, entrada, foto, dibujo, alt } = Astro.props;
 ---
 <section class="hero">
   <div class="ancho">
@@ -11,6 +13,6 @@ const { titulo, entrada, dibujo, alt } = Astro.props;
       <p class="entrada">{entrada}</p>
       <div class="acciones"><slot /></div>
     </div>
-    <DibujoSvg tipo={dibujo} titulo={alt} />
+    {foto ? <Foto foto={foto} tamanos="(min-width: 64rem) 640px, 100vw" primera /> : dibujo && <DibujoSvg tipo={dibujo} titulo={alt} />}
   </div>
 </section>

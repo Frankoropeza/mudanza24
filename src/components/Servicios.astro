@@ -1,5 +1,5 @@
 ---
-import Dibujo from './Dibujo.astro';
+import Foto from './Foto.astro';
 import { SERVICIOS } from '../config/site';
 interface Props { titulo: string; intro: string; menos?: string }
 const { titulo, intro, menos } = Astro.props;
@@ -10,7 +10,7 @@ const { titulo, intro, menos } = Astro.props;
     <div class="reticula">
       {SERVICIOS.filter((s) => s.href !== menos).map((s) => (
         <article class="tarjeta">
-          <Dibujo tipo={s.dibujo} />
+          <Foto foto={s.foto} tamanos="(min-width: 48rem) 340px, 32vw" decorativa />
           <div class="tarjeta__t"><h3><a href={s.href}>{s.ancla}</a></h3><p>{s.texto}</p></div>
         </article>
       ))}

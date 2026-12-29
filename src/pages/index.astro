@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
 import CoberturaSeccion from '@/components/CoberturaSeccion.astro';
 import ContenidoSeo from '@/components/ContenidoSeo.astro';
 import Hero from '@/components/Hero.astro';
@@ -11,12 +12,13 @@ import { PORTADA } from '@/data/preguntas';
 <BaseLayout
   titulo="Mudanzas en México | Cobertura nacional | Mudanza24"
   descripcion="Mudanza24 ofrece servicios de mudanzas en México con cobertura nacional: mudanzas locales, mudanzas foráneas, embalaje y empaque, y guardamuebles."
+  foto="mudanza-mexico-carga-de-cajas"
   preguntas={PORTADA}
 >
   <Hero
     titulo="Mudanza24: servicios de mudanza con cobertura nacional"
     entrada="Una mudanza dentro de tu ciudad empieza con preguntas distintas a las de un traslado entre estados. Mudanza24 reúne mudanzas locales, mudanzas foráneas, embalaje y empaque, y guardamuebles en México."
-    dibujo="cajas" alt="Ilustración de cajas de mudanza"
+    foto="mudanza-mexico-carga-de-cajas"
   >
     <a class="btn" href="/como-funciona/">Cómo funciona el proceso de mudanza</a>
     <a class="btn btn--linea" href="/contacto/">Contacto de Mudanza24</a>
@@ -37,7 +39,7 @@ import { PORTADA } from '@/data/preguntas';
     <div class="ancho">
       <div class="titulo"><h2 id="proceso">Cómo organizamos tu traslado</h2><p>Cuatro etapas, siempre en el mismo orden, para una mudanza de un cuarto o de una casa completa.</p></div>
       <div class="reticula pasos">
-        {PROCESO.map((p) => <div class="bloque"><h3>{p.t}</h3><p>{p.d}</p><a class="enlace" href={p.href}>{p.ancla}</a></div>)}
+        {PROCESO.map((p) => <div class="bloque"><Foto foto={p.foto} tamanos="(min-width: 64rem) 310px, (min-width: 40rem) 45vw, 100vw" /><h3>{p.t}</h3><p>{p.d}</p><a class="enlace" href={p.href}>{p.ancla}</a></div>)}
       </div>
     </div>
   </section>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
 import Hero from '@/components/Hero.astro';
 import Lado from '@/components/Lado.astro';
 import Preguntas from '@/components/Preguntas.astro';
@@ -9,10 +10,11 @@ import { PROCESO_FAQ } from '@/data/preguntas';
 <BaseLayout
   titulo="Cómo funciona | Proceso de mudanza | Mudanza24"
   descripcion="Descubre cómo funciona el proceso de mudanza con Mudanza24: qué información reunir, etapas de preparación, empaque y coordinación del traslado."
+  foto="proceso-mudanza-inventario"
   migas={[{ texto: 'Cómo funciona' }]}
   preguntas={PROCESO_FAQ}
 >
-  <Hero titulo="Cómo funciona una mudanza con Mudanza24" entrada="Empieza por identificar lo que sale del inmueble y lo que necesitas encontrar al llegar. Esa lista te ayudará a planear desde la primera consulta hasta la descarga." dibujo="camion" alt="Ilustración de un camión de mudanza en camino al nuevo domicilio">
+  <Hero titulo="Cómo funciona una mudanza con Mudanza24" entrada="Empieza por identificar lo que sale del inmueble y lo que necesitas encontrar al llegar. Esa lista te ayudará a planear desde la primera consulta hasta la descarga." foto="proceso-mudanza-inventario">
     <a class="btn" href="#datos">Datos para tu solicitud</a>
     <a class="btn btn--linea" href="/guia-mudanza/">Checklist práctico de mudanza</a>
   </Hero>
@@ -20,6 +22,7 @@ import { PROCESO_FAQ } from '@/data/preguntas';
     <div class="ancho dos">
       <div class="prosa">
         <h2>Etapas del proceso de mudanza</h2>
+        <Foto foto="medir-puerta-mudanza" tamanos="(min-width: 64rem) 800px, 100vw" />
         <ol>
           <li><strong>Levantamiento de necesidades.</strong> Define origen, destino y tipo de traslado. Anota las pertenencias por habitación.</li>
           <li><strong>Definición de servicios.</strong> Decide si además del traslado necesitas <a href="/servicios/embalaje-y-empaque/">embalaje de muebles</a> o <a href="/servicios/guardamuebles/">guardamuebles para resguardo temporal</a>.</li>

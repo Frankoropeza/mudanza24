@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
 import Hero from '@/components/Hero.astro';
 import Lado from '@/components/Lado.astro';
 import Preguntas from '@/components/Preguntas.astro';
@@ -10,10 +11,11 @@ const ruta = '/servicios/mudanzas-locales/';
 <BaseLayout
   titulo="Mudanzas locales | Traslado urbano | Mudanza24"
   descripcion="Conoce el servicio de mudanzas locales de Mudanza24: traslado urbano planificado de muebles y pertenencias, con preparación previa y cobertura nacional."
+  foto="mudanza-local-sofa-edificio"
   migas={[{ texto: 'Servicios', href: '/servicios/' }, { texto: 'Mudanzas locales' }]}
   preguntas={LOCALES} servicio={ruta}
 >
-  <Hero titulo="Mudanzas locales para hogar y oficina" entrada="Si cambias de casa, departamento u oficina dentro de la misma ciudad, empieza por revisar por dónde saldrán los muebles y dónde podrás descargarlos. Un recorrido corto también necesita espacio para maniobrar." dibujo="camion" alt="Ilustración de un camión de mudanza entre una casa y un edificio">
+  <Hero titulo="Mudanzas locales para hogar y oficina" entrada="Si cambias de casa, departamento u oficina dentro de la misma ciudad, empieza por revisar por dónde saldrán los muebles y dónde podrás descargarlos. Un recorrido corto también necesita espacio para maniobrar." foto="mudanza-local-sofa-edificio">
     <a class="btn" href="#preparar">Datos para tu mudanza local</a>
     <a class="btn btn--linea" href="/contacto/">Contacto de Mudanza24</a>
   </Hero>
@@ -21,12 +23,14 @@ const ruta = '/servicios/mudanzas-locales/';
     <div class="ancho dos">
       <div class="prosa">
         <h2>En qué consiste el traslado urbano</h2>
+        <Foto foto="mudanza-local-elevador-diablito" tamanos="(min-width: 64rem) 800px, 100vw" />
         <ul>
           <li>Revisa las escaleras, los pasillos y el elevador de ambos inmuebles.</li>
           <li>Identifica dónde se pueden cargar y descargar las cajas.</li>
           <li>Agrupa el mobiliario por habitación y deja libre el paso hasta la salida.</li>
         </ul>
         <h2>Qué cambia entre casa, departamento y oficina</h2>
+        <Foto foto="mudanza-oficina-cajas-escritorios" tamanos="(min-width: 64rem) 800px, 100vw" />
         <div class="tabla" role="region" aria-labelledby="tabla-local" tabindex="0">
           <table>
             <caption id="tabla-local">Qué revisar según el inmueble</caption>

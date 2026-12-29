@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
 import Hero from '@/components/Hero.astro';
 import Lado from '@/components/Lado.astro';
 import Preguntas from '@/components/Preguntas.astro';
@@ -10,10 +11,11 @@ const ruta = '/servicios/guardamuebles/';
 <BaseLayout
   titulo="Guardamuebles | Resguardo de muebles | Mudanza24"
   descripcion="Servicio de guardamuebles de Mudanza24 para el resguardo de muebles y pertenencias cuando necesitas espacio temporal antes o después de tu mudanza."
+  foto="guardamuebles-resguardo-muebles"
   migas={[{ texto: 'Servicios', href: '/servicios/' }, { texto: 'Guardamuebles' }]}
   preguntas={GUARDA} servicio={ruta}
 >
-  <Hero titulo="Guardamuebles para resguardo temporal de pertenencias" entrada="El guardamuebles permite separar la salida de un inmueble de la llegada al siguiente. Puedes planear qué muebles y cajas quedan en resguardo temporal y qué necesitas conservar a la mano." dibujo="guarda" alt="Ilustración de un guardamuebles con sillón, lámpara y cajas">
+  <Hero titulo="Guardamuebles para resguardo temporal de pertenencias" entrada="El guardamuebles permite separar la salida de un inmueble de la llegada al siguiente. Puedes planear qué muebles y cajas quedan en resguardo temporal y qué necesitas conservar a la mano." foto="guardamuebles-resguardo-muebles">
     <a class="btn" href="#preparar-resguardo">Preparación de muebles para resguardo</a>
     <a class="btn btn--linea" href="/contacto/">Contacto de Mudanza24</a>
   </Hero>
@@ -23,6 +25,7 @@ const ruta = '/servicios/guardamuebles/';
         <h2>Cuándo conviene utilizar un guardamuebles</h2>
         <p>Puede servir cuando las fechas de entrega de llaves no coinciden, vas a remodelar una habitación, pasarás una temporada fuera o harás el traslado por etapas.</p>
         <h2 id="preparar-resguardo">Cómo preparar tus muebles para el resguardo</h2>
+        <Foto foto="guardamuebles-cubrir-sofa" tamanos="(min-width: 64rem) 800px, 100vw" />
         <ol>
           <li>Limpia y seca muebles y electrodomésticos antes de cubrirlos.</li>
           <li>Si desmontas una pieza, identifica sus herrajes y protégela del polvo.</li>

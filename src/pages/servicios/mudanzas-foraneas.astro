@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/Foto.astro';
 import Hero from '@/components/Hero.astro';
 import Lado from '@/components/Lado.astro';
 import Preguntas from '@/components/Preguntas.astro';
@@ -10,10 +11,11 @@ const ruta = '/servicios/mudanzas-foraneas/';
 <BaseLayout
   titulo="Mudanzas foráneas | Cobertura nacional | Mudanza24"
   descripcion="Organiza tus mudanzas foráneas con Mudanza24: traslados de larga distancia entre ciudades con cobertura nacional y coordinación de ruta desde el inicio."
+  foto="mudanza-foranea-camion-carretera"
   migas={[{ texto: 'Servicios', href: '/servicios/' }, { texto: 'Mudanzas foráneas' }]}
   preguntas={FORANEAS} servicio={ruta}
 >
-  <Hero titulo="Mudanzas foráneas con cobertura nacional" entrada="Una mudanza entre ciudades requiere preparar tanto la salida como la recepción. Mudanza24 ofrece traslados foráneos con cobertura nacional en México." dibujo="ruta" alt="Ilustración de una ruta de mudanza entre dos ciudades">
+  <Hero titulo="Mudanzas foráneas con cobertura nacional" entrada="Una mudanza entre ciudades requiere preparar tanto la salida como la recepción. Mudanza24 ofrece traslados foráneos con cobertura nacional en México." foto="mudanza-foranea-camion-carretera">
     <a class="btn" href="#datos-foranea">Datos para tu mudanza foránea</a>
     <a class="btn btn--linea" href="/contacto/">Contacto de Mudanza24</a>
   </Hero>
@@ -24,6 +26,7 @@ const ruta = '/servicios/mudanzas-foraneas/';
         <p>Arma un inventario antes de cerrar las cajas. Protege los objetos que podrían chocar por la vibración del camino y acuerda quién estará presente en cada inmueble para la carga y la entrega.</p>
         <p>El <a href="/servicios/embalaje-y-empaque/">embalaje para trayectos de larga distancia</a> se define en esta etapa. Las <a href="/como-funciona/">etapas del proceso de mudanza</a> te dicen qué sigue después.</p>
         <h2>Qué coordinar en cada ciudad</h2>
+        <Foto foto="mudanza-foranea-carga-asegurada" tamanos="(min-width: 64rem) 800px, 100vw" />
         <div class="tabla" role="region" aria-labelledby="tabla-foranea" tabindex="0">
           <table>
             <caption id="tabla-foranea">Tareas en la ciudad de salida y en la de llegada</caption>

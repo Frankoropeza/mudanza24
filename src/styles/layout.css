@@ -67,7 +67,7 @@ a, button, summary, input { touch-action: manipulation; }
 .hero { background: var(--c-soft); padding-block: clamp(2rem, 1rem + 3vi, 4.5rem); }
 .hero > div { display: grid; gap: 1.75rem clamp(2rem, 5vi, 5rem); align-items: center; }
 .hero .entrada { margin-block: 1rem 1.5rem; }
-.hero svg { width: 100%; height: auto; border-radius: var(--radio); }
+.hero :is(svg, img) { width: 100%; height: auto; border-radius: var(--radio); }
 
 /* Secciones y retículas: las columnas salen del ancho de la columna */
 .seccion { padding-block: var(--aire); }
@@ -84,7 +84,11 @@ a, button, summary, input { touch-action: manipulation; }
 .tarjeta h3 a::after { content: ''; position: absolute; inset: 0; }
 .tarjeta:hover { border-color: var(--c-accent); }
 .tarjeta:hover h3 a { text-decoration: underline; text-underline-offset: 3px; }
-.tarjeta svg { width: 100%; height: auto; }
+.tarjeta img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.pasos img { width: 100%; height: auto; border-radius: var(--radio); margin-bottom: 0.9rem; }
+.prosa img { width: 100%; max-width: 46rem; height: auto; border-radius: var(--radio); margin-block: 0.75rem 0.5rem; }
+.cobertura { display: grid; gap: 1.5rem clamp(2rem, 5vi, 5rem); align-items: center; margin-bottom: 2rem; }
+.cobertura img { width: 100%; height: auto; border-radius: var(--radio); }
 .bloque { border-top: 3px solid var(--c-accent); padding-top: 1rem; }
 .bloque .enlace { margin-top: 0.4rem; }
 .enlace { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -140,7 +144,8 @@ a, button, summary, input { touch-action: manipulation; }
 .pie__legal > div, .pie__legal ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 20px; }
 
 @media (min-width: 60rem) {
-  .hero > div { grid-template-columns: 1.35fr 1fr; }
+  .hero > div { grid-template-columns: 1fr 1fr; }
+  .cobertura { grid-template-columns: 1fr 1fr; }
   .dos { grid-template-columns: minmax(0, 1fr) 20rem; }
   .dos .lado { position: sticky; top: 90px; }
 }
@@ -155,8 +160,10 @@ a, button, summary, input { touch-action: manipulation; }
   .acciones .btn { width: 100%; }
 }
 @container contenido (max-width: 40rem) {
-  /* Tarjeta compacta: dibujo a la izquierda, texto a la derecha */
-  .tarjeta { display: grid; grid-template-columns: 32% 1fr; background: linear-gradient(90deg, var(--c-carton) 32%, #fff 32%); align-items: center; }
+  /* Tarjeta compacta: foto a la izquierda, texto a la derecha */
+  .tarjeta { display: grid; grid-template-columns: 38% 1fr; }
+  .tarjeta img { height: 100%; aspect-ratio: auto; min-height: 9rem; }
+  .tarjeta img[src*="sofa-edificio"] { object-position: 18% 50%; }
   .tarjeta__t { padding: 0.9rem 1rem; }
 }
 @media print { .topbar, .cab, .migas, .pie, .acciones, .lado { display: none; } }
