@@ -160,10 +160,6 @@ a, button, summary, input { touch-action: manipulation; }
   .acciones .btn { width: 100%; }
 }
 @container contenido (max-width: 40rem) {
-  /* Tarjeta compacta: foto a la izquierda, texto a la derecha */
-  .tarjeta { display: grid; grid-template-columns: 38% 1fr; }
-  .tarjeta img { height: 100%; aspect-ratio: auto; min-height: 9rem; }
-  .tarjeta img[src*="sofa-edificio"] { object-position: 18% 50%; }
   .tarjeta__t { padding: 0.9rem 1rem; }
 }
 @media print { .topbar, .cab, .migas, .pie, .acciones, .lado { display: none; } }

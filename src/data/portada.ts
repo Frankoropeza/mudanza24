@@ -10,7 +10,7 @@ export const RAZONES = [
 export const PROCESO: { t: string; foto: NombreFoto; d: string; href: string; ancla: string }[] = [
   { t: 'Levantamiento de necesidades', foto: 'proceso-mudanza-inventario', d: 'Define el origen y el destino. Anota qué muebles y cajas salen de cada habitación.', href: '/guia-mudanza/', ancla: 'Inventario por habitación' },
   { t: 'Definición de servicios', foto: 'servicios-mudanza-sala-empacada', d: 'Elige el traslado y decide si necesitas empaque o resguardo temporal.', href: '/servicios/', ancla: 'Servicios de traslado, empaque y resguardo' },
-  { t: 'Preparación y empaque', foto: 'embalaje-muebles-cobijas', d: 'Protege las piezas y etiqueta las cajas antes de la carga.', href: '/servicios/embalaje-y-empaque/', ancla: 'Embalaje y empaque de muebles' },
+  { t: 'Preparación y empaque', foto: 'embalaje-comoda-cobija-esquineros', d: 'Protege las piezas y etiqueta las cajas antes de la carga.', href: '/servicios/embalaje-y-empaque/', ancla: 'Embalaje y empaque de muebles' },
   { t: 'Carga, traslado y descarga', foto: 'mudanza-foranea-carga-asegurada', d: 'Coordina la carga, el traslado y la descarga con quien recibirá las pertenencias.', href: '/como-funciona/', ancla: 'Etapas de una mudanza' },
 ];
 

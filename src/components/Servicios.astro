@@ -10,7 +10,7 @@ const { titulo, intro, menos } = Astro.props;
     <div class="reticula">
       {SERVICIOS.filter((s) => s.href !== menos).map((s) => (
         <article class="tarjeta">
-          <Foto foto={s.foto} tamanos="(min-width: 48rem) 340px, 32vw" decorativa />
+          <Foto foto={Astro.url.pathname === '/' ? s.foto : s.fotoSecundaria} tamanos="(min-width: 48rem) 360px, (min-width: 40rem) 50vw, 100vw" />
           <div class="tarjeta__t"><h3><a href={s.href}>{s.ancla}</a></h3><p>{s.texto}</p></div>
         </article>
       ))}
